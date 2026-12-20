@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Soft Wear | كتالوج وطلبات</title>
+<title>Soft Wear · نموذج تجريبي لمهمة دراسية (تاسك 8)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
 <style>
@@ -15,11 +15,16 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Noto Sans Arabic","Noto Color Emoji",system-ui,sans-serif;line-height:1.7}
 a{color:inherit;text-decoration:none}
 header{position:sticky;top:0;z-index:20;background:rgba(250,247,244,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.demo-bar{background:#1d1b19;color:#fff;font-weight:700;font-size:14px;padding:10px 18px;text-align:center;line-height:1.65}
+.demo-bar b{color:#ffd166}
+.demo-inner{max-width:1000px;margin:0 auto}
+.demo-sub{display:inline-block;font-weight:600;font-size:12.5px;opacity:.85;margin-top:2px}
+.demo-tag{display:inline-block;background:#ffd166;color:#1d1b19 !important;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;margin-inline-start:8px;vertical-align:middle}
 .nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px}
 .logo{font-weight:800;font-size:22px;letter-spacing:.5px;color:var(--brand)}
 .logo span{color:var(--ink)}
 .nav .links{display:flex;gap:16px;margin-inline-start:auto;font-weight:600;font-size:15px}
-.nav .links a{padding:6px 4px;border-bottom:2px solid transparent}
+.nav .links a{padding:6px 4px;border-bottom:2px solid transparent;white-space:nowrap}
 .nav .links a.active,.nav .links a:hover{border-color:var(--brand);color:var(--brand)}
 .cartbtn{background:var(--brand);color:#fff;border:none;border-radius:999px;padding:9px 16px;font-family:inherit;font-weight:700;cursor:pointer;font-size:14px}
 .cartbtn b{background:#fff;color:var(--brand);border-radius:999px;padding:0 7px;margin-inline-start:6px;font-size:13px}
@@ -84,7 +89,11 @@ footer{border-top:1px solid var(--line);padding:26px 20px 40px;text-align:center
 .step p{margin:0;color:var(--muted);font-size:14px}
 @media(max-width:860px){
  .logo{font-size:19px;white-space:nowrap}
- .nav{gap:10px;padding:12px 14px}
+ .nav{gap:10px;padding:12px 14px;flex-wrap:wrap}
+ .nav .links{order:3;width:100%;justify-content:center;margin-inline-start:0;gap:14px}
+ .demo-bar{font-size:12.5px;padding:8px 12px}
+ .demo-sub{font-size:11.5px}
+ html,body{overflow-x:hidden}
  .nav .links{gap:9px}
  .cartbtn{padding:8px 12px;font-size:13px}
  .hero{grid-template-columns:1fr;padding-top:26px}
@@ -97,21 +106,22 @@ footer{border-top:1px solid var(--line);padding:26px 20px 40px;text-align:center
 </style>
 </head>
 <body>
+<div class="demo-bar"><div class="demo-inner">🚧 <b>نموذج تجريبي (Demo)</b> · مشروع طالب لمهمة دراسية (تاسك 8) · مش متجر حقيقي<br><span class="demo-sub">كل المنتجات والأسعار والأرقام هنا بيانات تجريبية، وأي بيانات تكتبيها بتتحفظ على جهازك بس ومش بتتبعت لأي حد</span></div></div>
 <header>
   <div class="nav">
-    <div class="logo">Soft<span> Wear</span></div>
+    <div class="logo">Soft<span> Wear</span><span class="demo-tag">Demo</span></div>
     <nav class="links">
       <a href="#/" data-nav="home">الرئيسية</a>
       <a href="#/shop" data-nav="shop">المنتجات</a>
       <a href="#/orders" data-nav="orders">طلباتي</a>
-      <a href="#/about" data-nav="about">عن المتجر</a>
+      <a href="#/about" data-nav="about">عن التطبيق</a>
     </nav>
     <button class="cartbtn" onclick="go('#/cart')">السلة <b id="cartcount">0</b></button>
   </div>
 </header>
 <main id="app"></main>
 <footer>
-  Soft Wear — ملابس رياضية وبيجامات، توصيل أسرع. جميع المنتجات والأسعار المعروضة هنا بيانات تجريبية لتوضيح طريقة عمل التطبيق.
+  Soft Wear · نموذج تجريبي لمهمة دراسية (تاسك 8) · كل المنتجات والأسعار هنا بيانات تجريبية للعرض، ومفيش طلبات أو بيانات بتتبعت لأي حد.
 </footer>
 <div class="toast" id="toast"></div>
 
@@ -121,12 +131,11 @@ const PRODUCTS = [
   {id:'p1', name:'بدلة رياضية نسائية', cat:'بدل رياضية', price:450, em:'👚', sizes:['S','M','L'], colors:['أسود','بيج'], desc:'بدلة رياضية قطنية مريحة للتمرين والخروج، قطعتين (توب + بنطلون).'},
   {id:'p2', name:'ليجنز رياضي مرن', cat:'ليجنز', price:180, em:'🩳', sizes:['S','M','L','XL'], colors:['أسود','كحلي'], desc:'ليجنز بخصر عالي وقماش مرن لا يشف، مناسب للجيم والجري.'},
   {id:'p3', name:'تيشيرت رياضي أوفر سايز', cat:'تيشيرتات', price:150, em:'👕', sizes:['M','L','XL'], colors:['أبيض','أسود','وردي'], desc:'تيشيرت أوفر سايز قطن ثقيل، مناسب للاستخدام اليومي.'},
-  {id:'p4', name:'بيجامة صيفي قطن', cat:'بيجامات', price:220, em:'👘', sizes:['S','M','L'], colors:['منقّط','وردي'], desc:'بيجامة صيفي قطن خفيف، قطعتين، مقاسات محدودة.'},
+  {id:'p4', name:'بيجامة صيفي قطن', cat:'بيجامات', price:220, em:'👘', sizes:['S','M','L'], colors:['منقّط','وردي'], desc:'بيجامة صيفي قطن خفيف، قطعتين.'},
   {id:'p5', name:'جاكيت رياضي خفيف', cat:'بدل رياضية', price:390, em:'🧥', sizes:['M','L'], colors:['أسود','رمادي'], desc:'جاكيت رياضي بسحاب، خفيف على الجسم، ينفع فوق أي لبس.'},
   {id:'p6', name:'شورت رياضي', cat:'ليجنز', price:130, em:'🩳', sizes:['S','M','L'], colors:['أسود','أزرق'], desc:'شورت رياضي بحزام مطاطي وجيب داخلي صغير.'}
 ];
 const CATS = ['الكل','بدل رياضية','ليجنز','تيشيرتات','بيجامات'];
-const WHATSAPP = '201158849679'; // رقم المتجر لاستقبال الطلبات
 
 /* ===== تخزين محلي ===== */
 const store = {
@@ -154,14 +163,14 @@ function homeView(){
   return `
   <section class="hero">
     <div>
-      <h1>ملابس رياضية <em>توصلك بسرعة</em> وبسعر يناسبك</h1>
-      <p>Soft Wear متجر ملابس رياضية وبيجامات. اختاري المقاس واللون، ضيفي للسلة، وابعتي طلبك في خطوتين — وإحنا نأكدلك المقاس والميعاد.</p>
-      <button class="btn" onclick="go('#/shop')">تسوّقي دلوقتي</button>
-      <button class="btn ghost" onclick="go('#/about')" style="margin-inline-start:10px">إزاي بنشتغل؟</button>
+      <h1>كتالوج ملابس رياضية <em>نموذج تجريبي</em> لمهمة دراسية</h1>
+      <p>ده تطبيق ويب لكتالوج وطلبات، اتعمل كمشروع طالب لمهمة دراسية (تاسك 8). جرّبي تختاري مقاس ولون، تضيفي للسلة، وتكملي طلب تجريبي. مفيش طلب حقيقي ومفيش بيانات بتتبعت لحد.</p>
+      <button class="btn" onclick="go('#/shop')">شوفي الكتالوج</button>
+      <button class="btn ghost" onclick="go('#/about')" style="margin-inline-start:10px">إيه اللي التطبيق بيعمله؟</button>
       <div class="stats">
-        <div><b>+120</b><span>عميلة</span></div>
-        <div><b>24 ساعة</b><span>تأكيد الطلب</span></div>
-        <div><b>6</b><span>موديلات متاحة</span></div>
+        <div><b>6</b><span>موديلات في الكتالوج (تجريبي)</span></div>
+        <div><b>3</b><span>خطوات للطلب</span></div>
+        <div><b>0</b><span>بيانات بتتبعت لأي حد</span></div>
       </div>
     </div>
     <div class="heroart">
@@ -172,15 +181,15 @@ function homeView(){
     </div>
   </section>
 
-  <h2 class="sec">الأكثر طلبًا</h2>
-  <p class="sub">اختاري المنتج وشوفي التفاصيل والمقاسات المتاحة.</p>
+  <h2 class="sec">منتجات الكتالوج</h2>
+  <p class="sub">اختاري المنتج وشوفي التفاصيل والمقاسات. الأسعار والمقاسات هنا بيانات تجريبية للعرض بس.</p>
   <div class="grid">${featured}</div>
 
   <h2 class="sec" style="margin-top:38px">إزاي تطلبي؟</h2>
   <div class="steps">
     <div class="step"><b>1. اختاري المنتج</b><p>افتحي صفحة المنتج واختاري المقاس واللون والكمية.</p></div>
     <div class="step"><b>2. ضيفي للسلة</b><p>السلة بتحفظ اختياراتك، وتقدري تعدّلي الكمية في أي وقت.</p></div>
-    <div class="step"><b>3. ابعتي الطلب</b><p>اكتبي اسمك ورقمك وعنوانك، والطلب يتبعت لنا على واتساب للتأكيد.</p></div>
+    <div class="step"><b>3. كمّلي طلب تجريبي</b><p>املأي الخانات ببيانات وهمية، والطلب بيتسجل على جهازك بس. مفيش إرسال ومفيش واتساب.</p></div>
   </div>`;
 }
 function cardHTML(p){
@@ -189,7 +198,7 @@ function cardHTML(p){
     <div class="body">
       <h3>${p.name}</h3>
       <div class="meta">${p.cat} · مقاسات ${p.sizes.join(' / ')}</div>
-      <div class="price">${money(p.price)}</div>
+      <div class="price">${money(p.price)} <small>سعر تجريبي</small></div>
       <button class="btn" onclick="openProduct('${p.id}')">التفاصيل</button>
     </div>
   </article>`;
@@ -200,7 +209,7 @@ function shopView(){
   return `
   <div style="padding-top:26px">
     <h1 class="sec">كل المنتجات</h1>
-    <p class="sub">${list.length} منتج متاح</p>
+    <p class="sub">${list.length} منتج في الكتالوج التجريبي. الأسعار والمقاسات للعرض بس ومش أسعار حقيقية.</p>
     <div class="chips">
       ${CATS.map(c=>`<button class="chip ${state.cat===c?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('')}
     </div>
@@ -231,7 +240,7 @@ function productView(id){
     <div>
       <div class="meta" style="color:var(--muted);font-weight:700">${p.cat}</div>
       <h1>${p.name}</h1>
-      <p class="price">${money(p.price)}</p>
+      <p class="price">${money(p.price)} <small style="font-size:13px;color:var(--muted);font-weight:600">سعر تجريبي</small></p>
       <p style="color:var(--muted)">${p.desc}</p>
 
       <div class="label">المقاس</div>
@@ -249,7 +258,7 @@ function productView(id){
         <button class="btn" onclick="addToCart('${p.id}')">أضيفي للسلة</button>
         <button class="btn ghost" onclick="go('#/shop')">رجوع للمنتجات</button>
       </div>
-      <div class="note">الاختيار الحالي: مقاس <b>${state.size}</b> · لون <b>${state.color}</b> · الكمية <b>${state.qty}</b>. لو المقاس مش متوفر بنأكدلك البديل قبل الشحن.</div>
+      <div class="note">الاختيار الحالي: مقاس <b>${state.size}</b> · لون <b>${state.color}</b> · الكمية <b>${state.qty}</b>. نموذج تجريبي: المقاسات والأسعار للعرض بس.</div>
     </div>
   </div>`;
 }
@@ -284,16 +293,16 @@ function cartView(){
         </tr>`).join('')}</tbody>
         <tfoot><tr><td colspan="3">الإجمالي</td><td colspan="2">${money(total)}</td></tr></tfoot>
       </table>
-      <div class="note">الشحن بيتحدد حسب العنوان، ويتم تأكيده معاكِ على واتساب قبل الدفع.</div>
+      <div class="note">نموذج تجريبي: الشحن والدفع مش جزء من التطبيق، ومفيش طلب حقيقي بيتبعت.</div>
     </div>
     <div class="panel">
-      <h2 class="sec" style="font-size:20px">بيانات الطلب</h2>
-      <p class="sub">محتاجين اسمك ورقمك وعنوانك عشان نأكد الطلب.</p>
+      <h2 class="sec" style="font-size:20px">طلب تجريبي</h2>
+      <p class="sub">الخانات دي للعرض بس. اكتبي بيانات وهمية: اللي بتكتبيه بيتحفظ على جهازك في صفحة «طلباتي» ومش بيتبعت لأي حد. مفيش واتساب ومفيش طلب حقيقي.</p>
       <form onsubmit="sendOrder(event)">
-        <div class="field"><label for="n">الاسم</label><input id="n" required placeholder="اسمك بالكامل"></div>
-        <div class="field"><label for="ph">رقم الموبايل / واتساب</label><input id="ph" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
-        <div class="field"><label for="ad">العنوان</label><textarea id="ad" required placeholder="المحافظة، المدينة، تفاصيل العنوان"></textarea></div>
-        <button class="btn" type="submit" style="width:100%">إرسال الطلب</button>
+        <div class="field"><label for="n">الاسم (مثال)</label><input id="n" required placeholder="مثال: سارة"></div>
+        <div class="field"><label for="ph">رقم الموبايل (مثال)</label><input id="ph" required inputmode="tel" placeholder="مثال: 01000000000"></div>
+        <div class="field"><label for="ad">العنوان (مثال)</label><textarea id="ad" required placeholder="مثال: القاهرة، مدينة نصر، شارع 1"></textarea></div>
+        <button class="btn" type="submit" style="width:100%">حفظ الطلب التجريبي</button>
       </form>
     </div>
   </div>`;
@@ -306,27 +315,23 @@ function sendOrder(e){
   const addr = document.getElementById('ad').value.trim();
   const cart = store.cart;
   const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
-  const lines = cart.map(i=>`• ${i.name} — مقاس ${i.size} / ${i.color} × ${i.qty} = ${money(i.price*i.qty)}`).join('\n');
   const order = {id:'SW-'+Date.now().toString().slice(-6), name, phone, addr, total, items:cart, at:new Date().toISOString()};
   const orders = store.orders; orders.unshift(order); store.orders = orders;
   store.cart = [];
-  const msg = `طلب جديد من Soft Wear\nرقم الطلب: ${order.id}\n\n${lines}\n\nالإجمالي: ${money(total)}\n\nالاسم: ${name}\nالموبايل: ${phone}\nالعنوان: ${addr}`;
-  window._lastOrder = order; window._lastMsg = msg;
+  window._lastOrder = order;
   go('#/done');
 }
 function doneView(){
   const o = window._lastOrder;
-  if(!o) return `<div style="padding-top:26px"><h1 class="sec">تم إرسال الطلب</h1><p class="sub">تقدر تشوفي طلباتك من صفحة «طلباتي».</p><a class="btn" href="#/orders">طلباتي</a></div>`;
-  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(window._lastMsg)}`;
+  if(!o) return `<div style="padding-top:26px"><h1 class="sec">تم حفظ الطلب التجريبي</h1><p class="sub">تقدر تشوفيه من صفحة «طلباتي».</p><a class="btn" href="#/orders">طلباتي</a></div>`;
   return `<div style="padding-top:26px;max-width:640px">
-    <h1 class="sec">تم حفظ طلبك ✓</h1>
-    <p class="sub">رقم الطلب <b>${o.id}</b> — الإجمالي <b>${money(o.total)}</b></p>
+    <h1 class="sec">تم حفظ الطلب التجريبي ✓</h1>
+    <p class="sub">رقم الطلب <b>${o.id}</b> · الإجمالي <b>${money(o.total)}</b></p>
     <div class="panel">
-      <p style="margin-top:0">الخطوة الأخيرة: ابعتي ملخص الطلب على واتساب عشان نأكده ونحدد ميعاد التوصيل.</p>
-      <a class="btn" href="${wa}" target="_blank" rel="noopener">إرسال الطلب على واتساب</a>
-      <a class="btn ghost" href="#/orders" style="margin-inline-start:10px">طلباتي</a>
+      <p style="margin-top:0">دي محاكاة لمهمة دراسية: الطلب اتسجل على جهازك بس، ومفيش حاجة اتبعتت لأي حد، ومفيش واتساب ولا طلب حقيقي.</p>
+      <a class="btn" href="#/orders">طلباتي</a>
     </div>
-    <div class="note">الطلب محفوظ على جهازك في صفحة «طلباتي» لحد ما يتم التأكيد.</div>
+    <div class="note">الطلب التجريبي محفوظ في صفحة «طلباتي» على هذا الجهاز.</div>
   </div>`;
 }
 function ordersView(){
@@ -350,19 +355,19 @@ function ordersView(){
 function aboutView(){
   return `<div style="padding-top:26px;max-width:760px">
     <h1 class="sec">عن Soft Wear</h1>
-    <p class="sub">متجر صغير لملابس رياضية وبيجامات، بنختار الموديلات ونوصلها للعميلة بأسرع وقت.</p>
+    <p class="sub">ده نموذج تطبيق كتالوج وطلبات، اتعمل كمشروع طالب لمهمة دراسية (تاسك 8). مش متجر شغال ومفيش بيع حقيقي.</p>
     <div class="panel">
-      <h2 class="sec" style="font-size:20px">إزاي الطلب بيتم؟</h2>
+      <h2 class="sec" style="font-size:20px">إيه اللي التطبيق بيعمله؟</h2>
       <ol style="color:var(--muted);padding-inline-start:20px">
-        <li>تختاري المنتج والمقاس واللون من صفحة المنتج.</li>
-        <li>تضيفي للسلة وتكملي بياناتك (اسم، رقم، عنوان).</li>
-        <li>الطلب يتسجل برقم، وملخصه يتبعت على واتساب للتأكيد.</li>
-        <li>نأكد المقاس والميعاد، وبعدها الشحن.</li>
+        <li>كتالوج منتجات مع تصنيفات وبحث.</li>
+        <li>صفحة منتج لاختيار المقاس واللون والكمية.</li>
+        <li>سلة بتجمع الاختيارات وبتعدّل الكميات.</li>
+        <li>طلب تجريبي بيتسجل برقم على جهازك في صفحة «طلباتي».</li>
       </ol>
-      <h2 class="sec" style="font-size:20px;margin-top:22px">الاستبدال</h2>
-      <p style="color:var(--muted);margin:0">لو المقاس مش مناسب، بنستبدله خلال 3 أيام بشرط إن القطعة متستخدمتش.</p>
+      <h2 class="sec" style="font-size:20px;margin-top:22px">البيانات والأسعار</h2>
+      <p style="color:var(--muted);margin:0">كل المنتجات والأسعار والمقاسات هنا بيانات تجريبية للعرض. مفيش أسعار حقيقية ومفيش شحن أو دفع، وأي بيانات تكتبيها في الطلب بتفضل على جهازك ومش بتتبعت لأي حد.</p>
     </div>
-    <div class="note">التطبيق ده نموذج عملي لتنظيم الكتالوج والطلبات، والمنتجات والأسعار المعروضة تجريبية.</div>
+    <div class="note">نموذج تجريبي لمهمة دراسية (تاسك 8).</div>
   </div>`;
 }
 
