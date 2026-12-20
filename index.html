@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soft Wear | كتالوج وطلبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f4; --ink:#1d1b19; --muted:#6f675f; --line:#e7ded5;
+  --brand:#b3123c; --brand-dark:#8a0e2f; --accent:#f4e6e9; --card:#ffffff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Noto Sans Arabic",system-ui,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(250,247,244,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-weight:800;font-size:22px;letter-spacing:.5px;color:var(--brand)}
+.logo span{color:var(--ink)}
+.nav .links{display:flex;gap:16px;margin-inline-start:auto;font-weight:600;font-size:15px}
+.nav .links a{padding:6px 4px;border-bottom:2px solid transparent}
+.nav .links a.active,.nav .links a:hover{border-color:var(--brand);color:var(--brand)}
+.cartbtn{background:var(--brand);color:#fff;border:none;border-radius:999px;padding:9px 16px;font-family:inherit;font-weight:700;cursor:pointer;font-size:14px}
+.cartbtn b{background:#fff;color:var(--brand);border-radius:999px;padding:0 7px;margin-inline-start:6px;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:0 20px 70px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center;padding:42px 0 34px}
+.hero h1{font-size:44px;line-height:1.25;margin:0 0 14px}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p{color:var(--muted);font-size:17px;margin:0 0 22px;max-width:46ch}
+.btn{display:inline-block;background:var(--brand);color:#fff;border:none;border-radius:12px;padding:13px 24px;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.heroart{background:linear-gradient(140deg,#f7dfe4,#efd6c9 60%,#f6efe7);border-radius:26px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{background:#fff;border-radius:16px;padding:16px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.tile .em{font-size:34px;display:block;margin-bottom:6px}
+.tile small{color:var(--muted);font-weight:600}
+.stats{display:flex;gap:26px;padding:8px 0 30px;border-bottom:1px solid var(--line);margin-bottom:34px;flex-wrap:wrap}
+.stats div b{display:block;font-size:22px;color:var(--brand)}
+.stats div span{color:var(--muted);font-size:14px;font-weight:600}
+h2.sec{font-size:26px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{height:170px;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(160deg,#f6e7ea,#f2ece4)}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:17px}
+.card .meta{color:var(--muted);font-size:13px;font-weight:600}
+.card .price{font-weight:800;color:var(--brand);font-size:18px;margin-top:auto}
+.card .price small{color:var(--muted);font-weight:600;font-size:12px}
+.card button{margin-top:10px}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:18px;padding:34px;text-align:center;color:var(--muted)}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding-top:26px}
+.detail .ph{height:340px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:110px;background:linear-gradient(160deg,#f6e7ea,#f2ece4)}
+.detail h1{font-size:30px;margin:6px 0 10px}
+.detail .price{font-size:26px;color:var(--brand);font-weight:800;margin:0 0 14px}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 15px;font-family:inherit;font-weight:700;cursor:pointer;min-width:46px}
+.opt.on{border-color:var(--brand);color:var(--brand);background:var(--accent)}
+.qty{display:inline-flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.qty button{border:none;background:#fff;font-size:18px;width:38px;height:40px;cursor:pointer;font-family:inherit}
+.qty span{min-width:38px;text-align:center;font-weight:700}
+.label{font-weight:700;font-size:14px;margin:14px 0 2px}
+.note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--muted);font-size:14px;margin-top:18px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{padding:13px 14px;text-align:right;border-bottom:1px solid var(--line);font-size:15px}
+th{background:#fbf6f2;font-size:13px;color:var(--muted)}
+tfoot td{font-weight:800;font-size:17px;border-bottom:none}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;background:#fff}
+.field textarea{min-height:86px;resize:vertical}
+.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;padding-top:24px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90%;background:#1d1b19;color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:none}
+footer{border-top:1px solid var(--line);padding:26px 20px 40px;text-align:center;color:var(--muted);font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0 8px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.step b{color:var(--brand);display:block;font-size:15px;margin-bottom:4px}
+.step p{margin:0;color:var(--muted);font-size:14px}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;padding-top:26px}
+ .hero h1{font-size:32px}
+ .detail,.cols{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr}
+ .nav .links{gap:10px;font-size:13px}
+ .detail .ph{height:230px;font-size:80px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="logo">Soft<span> Wear</span></div>
+    <nav class="links">
+      <a href="#/" data-nav="home">الرئيسية</a>
+      <a href="#/shop" data-nav="shop">المنتجات</a>
+      <a href="#/orders" data-nav="orders">طلباتي</a>
+      <a href="#/about" data-nav="about">عن المتجر</a>
+    </nav>
+    <button class="cartbtn" onclick="go('#/cart')">السلة <b id="cartcount">0</b></button>
+  </div>
+</header>
+<main id="app"></main>
+<footer>
+  Soft Wear — ملابس رياضية وبيجامات، توصيل أسرع. جميع المنتجات والأسعار المعروضة هنا بيانات تجريبية لتوضيح طريقة عمل التطبيق.
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== بيانات المتجر (تجريبية) ===== */
+const PRODUCTS = [
+  {id:'p1', name:'بدلة رياضية نسائية', cat:'بدل رياضية', price:450, em:'👚', sizes:['S','M','L'], colors:['أسود','بيج'], desc:'بدلة رياضية قطنية مريحة للتمرين والخروج، قطعتين (توب + بنطلون).'},
+  {id:'p2', name:'ليجنز رياضي مرن', cat:'ليجنز', price:180, em:'🩳', sizes:['S','M','L','XL'], colors:['أسود','كحلي'], desc:'ليجنز بخصر عالي وقماش مرن لا يشف، مناسب للجيم والجري.'},
+  {id:'p3', name:'تيشيرت رياضي أوفر سايز', cat:'تيشيرتات', price:150, em:'👕', sizes:['M','L','XL'], colors:['أبيض','أسود','وردي'], desc:'تيشيرت أوفر سايز قطن ثقيل، مناسب للاستخدام اليومي.'},
+  {id:'p4', name:'بيجامة صيفي قطن', cat:'بيجامات', price:220, em:'🩱', sizes:['S','M','L'], colors:['منقّط','وردي'], desc:'بيجامة صيفي قطن خفيف، قطعتين، مقاسات محدودة.'},
+  {id:'p5', name:'جاكيت رياضي خفيف', cat:'بدل رياضية', price:390, em:'🧥', sizes:['M','L'], colors:['أسود','رمادي'], desc:'جاكيت رياضي بسحاب، خفيف على الجسم، ينفع فوق أي لبس.'},
+  {id:'p6', name:'شورت رياضي', cat:'ليجنز', price:130, em:'🩳', sizes:['S','M','L'], colors:['أسود','أزرق'], desc:'شورت رياضي بحزام مطاطي وجيب داخلي صغير.'}
+];
+const CATS = ['الكل','بدل رياضية','ليجنز','تيشيرتات','بيجامات'];
+const WHATSAPP = '201158849679'; // رقم المتجر لاستقبال الطلبات
+
+/* ===== تخزين محلي ===== */
+const store = {
+  get cart(){ try{return JSON.parse(localStorage.getItem('sw_cart')||'[]')}catch(e){return []} },
+  set cart(v){ localStorage.setItem('sw_cart', JSON.stringify(v)); paintCart(); },
+  get orders(){ try{return JSON.parse(localStorage.getItem('sw_orders')||'[]')}catch(e){return []} },
+  set orders(v){ localStorage.setItem('sw_orders', JSON.stringify(v)); }
+};
+let state = { cat:'الكل', q:'', product:null, size:null, color:null, qty:1 };
+
+function paintCart(){
+  const n = store.cart.reduce((s,i)=>s+i.qty,0);
+  const el = document.getElementById('cartcount'); if(el) el.textContent = n;
+}
+function toast(msg){
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+function money(v){ return v.toLocaleString('ar-EG') + ' ج.م'; }
+function go(h){ location.hash = h; }
+
+/* ===== الصفحات ===== */
+function homeView(){
+  const featured = PRODUCTS.slice(0,3).map(cardHTML).join('');
+  return `
+  <section class="hero">
+    <div>
+      <h1>ملابس رياضية <em>توصلك بسرعة</em> وبسعر يناسبك</h1>
+      <p>Soft Wear متجر ملابس رياضية وبيجامات. اختاري المقاس واللون، ضيفي للسلة، وابعتي طلبك في خطوتين — وإحنا نأكدلك المقاس والميعاد.</p>
+      <button class="btn" onclick="go('#/shop')">تسوّقي دلوقتي</button>
+      <button class="btn ghost" onclick="go('#/about')" style="margin-inline-start:10px">إزاي بنشتغل؟</button>
+      <div class="stats">
+        <div><b>+120</b><span>عميلة</span></div>
+        <div><b>24 ساعة</b><span>تأكيد الطلب</span></div>
+        <div><b>6</b><span>موديلات متاحة</span></div>
+      </div>
+    </div>
+    <div class="heroart">
+      <div class="tile"><span class="em">👚</span><small>بدل رياضية</small></div>
+      <div class="tile"><span class="em">🩳</span><small>ليجنز وشورت</small></div>
+      <div class="tile"><span class="em">👕</span><small>تيشيرتات</small></div>
+      <div class="tile"><span class="em">🩱</span><small>بيجامات صيفي</small></div>
+    </div>
+  </section>
+
+  <h2 class="sec">الأكثر طلبًا</h2>
+  <p class="sub">اختاري المنتج وشوفي التفاصيل والمقاسات المتاحة.</p>
+  <div class="grid">${featured}</div>
+
+  <h2 class="sec" style="margin-top:38px">إزاي تطلبي؟</h2>
+  <div class="steps">
+    <div class="step"><b>1. اختاري المنتج</b><p>افتحي صفحة المنتج واختاري المقاس واللون والكمية.</p></div>
+    <div class="step"><b>2. ضيفي للسلة</b><p>السلة بتحفظ اختياراتك، وتقدري تعدّلي الكمية في أي وقت.</p></div>
+    <div class="step"><b>3. ابعتي الطلب</b><p>اكتبي اسمك ورقمك وعنوانك، والطلب يتبعت لنا على واتساب للتأكيد.</p></div>
+  </div>`;
+}
+function cardHTML(p){
+  return `<article class="card">
+    <div class="ph">${p.em}</div>
+    <div class="body">
+      <h3>${p.name}</h3>
+      <div class="meta">${p.cat} · مقاسات ${p.sizes.join(' / ')}</div>
+      <div class="price">${money(p.price)}</div>
+      <button class="btn" onclick="openProduct('${p.id}')">التفاصيل</button>
+    </div>
+  </article>`;
+}
+function shopView(){
+  const list = PRODUCTS.filter(p => (state.cat==='الكل'||p.cat===state.cat) &&
+      (state.q.trim()==='' || p.name.includes(state.q.trim()) || p.cat.includes(state.q.trim())));
+  return `
+  <div style="padding-top:26px">
+    <h1 class="sec">كل المنتجات</h1>
+    <p class="sub">${list.length} منتج متاح</p>
+    <div class="chips">
+      ${CATS.map(c=>`<button class="chip ${state.cat===c?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('')}
+    </div>
+    <div class="field" style="max-width:340px">
+      <input id="q" placeholder="ابحثي باسم المنتج..." value="${state.q}" oninput="state.q=this.value; renderKeepFocus()">
+    </div>
+    ${list.length ? `<div class="grid">${list.map(cardHTML).join('')}</div>`
+      : `<div class="empty">مفيش منتج بالاسم ده. جرّبي كلمة تانية أو اختاري «الكل».</div>`}
+  </div>`;
+}
+function setCat(c){ state.cat=c; render(); }
+function renderKeepFocus(){
+  const v = document.getElementById('q').value;
+  render();
+  const el = document.getElementById('q'); if(el){ el.value=v; el.focus(); }
+}
+function openProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  state.product = p; state.size = p.sizes[0]; state.color = p.colors[0]; state.qty = 1;
+  go('#/product/'+id);
+}
+function productView(id){
+  const p = PRODUCTS.find(x=>x.id===id) || PRODUCTS[0];
+  if(state.product!==p){ state.product=p; state.size=p.sizes[0]; state.color=p.colors[0]; state.qty=1; }
+  return `
+  <div class="detail">
+    <div class="ph">${p.em}</div>
+    <div>
+      <div class="meta" style="color:var(--muted);font-weight:700">${p.cat}</div>
+      <h1>${p.name}</h1>
+      <p class="price">${money(p.price)}</p>
+      <p style="color:var(--muted)">${p.desc}</p>
+
+      <div class="label">المقاس</div>
+      <div class="opts">${p.sizes.map(s=>`<button class="opt ${state.size===s?'on':''}" onclick="pick('size','${s}')">${s}</button>`).join('')}</div>
+
+      <div class="label">اللون</div>
+      <div class="opts">${p.colors.map(c=>`<button class="opt ${state.color===c?'on':''}" onclick="pick('color','${c}')">${c}</button>`).join('')}</div>
+
+      <div class="label">الكمية</div>
+      <div class="qty">
+        <button onclick="bump(-1)">−</button><span>${state.qty}</span><button onclick="bump(1)">+</button>
+      </div>
+
+      <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn" onclick="addToCart('${p.id}')">أضيفي للسلة</button>
+        <button class="btn ghost" onclick="go('#/shop')">رجوع للمنتجات</button>
+      </div>
+      <div class="note">الاختيار الحالي: مقاس <b>${state.size}</b> · لون <b>${state.color}</b> · الكمية <b>${state.qty}</b>. لو المقاس مش متوفر بنأكدلك البديل قبل الشحن.</div>
+    </div>
+  </div>`;
+}
+function pick(k,v){ state[k]=v; render(); }
+function bump(d){ state.qty = Math.max(1, Math.min(9, state.qty+d)); render(); }
+function addToCart(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  const cart = store.cart;
+  const line = cart.find(i=>i.id===id && i.size===state.size && i.color===state.color);
+  if(line) line.qty = Math.min(9, line.qty + state.qty);
+  else cart.push({id, name:p.name, price:p.price, em:p.em, size:state.size, color:state.color, qty:state.qty});
+  store.cart = cart;
+  toast('تمت الإضافة للسلة ✓');
+}
+function cartView(){
+  const cart = store.cart;
+  if(!cart.length) return `<div style="padding-top:26px"><h1 class="sec">السلة</h1>
+    <div class="empty" style="margin-top:18px">السلة فاضية. <a href="#/shop" style="color:var(--brand);font-weight:700">اختاري منتج</a> وابدأي طلبك.</div></div>`;
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  return `<div class="cols">
+    <div>
+      <h1 class="sec">السلة</h1>
+      <p class="sub">${cart.length} منتج في السلة</p>
+      <table>
+        <thead><tr><th>المنتج</th><th>المقاس / اللون</th><th>الكمية</th><th>السعر</th><th></th></tr></thead>
+        <tbody>${cart.map((i,ix)=>`<tr>
+          <td>${i.em} ${i.name}</td>
+          <td>${i.size} · ${i.color}</td>
+          <td>${i.qty}</td>
+          <td>${money(i.price*i.qty)}</td>
+          <td><button class="chip" onclick="removeLine(${ix})">حذف</button></td>
+        </tr>`).join('')}</tbody>
+        <tfoot><tr><td colspan="3">الإجمالي</td><td colspan="2">${money(total)}</td></tr></tfoot>
+      </table>
+      <div class="note">الشحن بيتحدد حسب العنوان، ويتم تأكيده معاكِ على واتساب قبل الدفع.</div>
+    </div>
+    <div class="panel">
+      <h2 class="sec" style="font-size:20px">بيانات الطلب</h2>
+      <p class="sub">محتاجين اسمك ورقمك وعنوانك عشان نأكد الطلب.</p>
+      <form onsubmit="sendOrder(event)">
+        <div class="field"><label for="n">الاسم</label><input id="n" required placeholder="اسمك بالكامل"></div>
+        <div class="field"><label for="ph">رقم الموبايل / واتساب</label><input id="ph" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
+        <div class="field"><label for="ad">العنوان</label><textarea id="ad" required placeholder="المحافظة، المدينة، تفاصيل العنوان"></textarea></div>
+        <button class="btn" type="submit" style="width:100%">إرسال الطلب</button>
+      </form>
+    </div>
+  </div>`;
+}
+function removeLine(i){ const c = store.cart; c.splice(i,1); store.cart = c; render(); toast('تم حذف المنتج'); }
+function sendOrder(e){
+  e.preventDefault();
+  const name = document.getElementById('n').value.trim();
+  const phone = document.getElementById('ph').value.trim();
+  const addr = document.getElementById('ad').value.trim();
+  const cart = store.cart;
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const lines = cart.map(i=>`• ${i.name} — مقاس ${i.size} / ${i.color} × ${i.qty} = ${money(i.price*i.qty)}`).join('\n');
+  const order = {id:'SW-'+Date.now().toString().slice(-6), name, phone, addr, total, items:cart, at:new Date().toISOString()};
+  const orders = store.orders; orders.unshift(order); store.orders = orders;
+  store.cart = [];
+  const msg = `طلب جديد من Soft Wear\nرقم الطلب: ${order.id}\n\n${lines}\n\nالإجمالي: ${money(total)}\n\nالاسم: ${name}\nالموبايل: ${phone}\nالعنوان: ${addr}`;
+  window._lastOrder = order; window._lastMsg = msg;
+  go('#/done');
+}
+function doneView(){
+  const o = window._lastOrder;
+  if(!o) return `<div style="padding-top:26px"><h1 class="sec">تم إرسال الطلب</h1><p class="sub">تقدر تشوفي طلباتك من صفحة «طلباتي».</p><a class="btn" href="#/orders">طلباتي</a></div>`;
+  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(window._lastMsg)}`;
+  return `<div style="padding-top:26px;max-width:640px">
+    <h1 class="sec">تم حفظ طلبك ✓</h1>
+    <p class="sub">رقم الطلب <b>${o.id}</b> — الإجمالي <b>${money(o.total)}</b></p>
+    <div class="panel">
+      <p style="margin-top:0">الخطوة الأخيرة: ابعتي ملخص الطلب على واتساب عشان نأكده ونحدد ميعاد التوصيل.</p>
+      <a class="btn" href="${wa}" target="_blank" rel="noopener">إرسال الطلب على واتساب</a>
+      <a class="btn ghost" href="#/orders" style="margin-inline-start:10px">طلباتي</a>
+    </div>
+    <div class="note">الطلب محفوظ على جهازك في صفحة «طلباتي» لحد ما يتم التأكيد.</div>
+  </div>`;
+}
+function ordersView(){
+  const orders = store.orders;
+  if(!orders.length) return `<div style="padding-top:26px"><h1 class="sec">طلباتي</h1>
+    <div class="empty" style="margin-top:18px">مفيش طلبات لسه. <a href="#/shop" style="color:var(--brand);font-weight:700">ابدأي أول طلب</a>.</div></div>`;
+  return `<div style="padding-top:26px">
+    <h1 class="sec">طلباتي</h1>
+    <p class="sub">${orders.length} طلب محفوظ على هذا الجهاز</p>
+    ${orders.map(o=>`<div class="panel" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <b>طلب ${o.id}</b><span style="color:var(--brand);font-weight:800">${money(o.total)}</span>
+      </div>
+      <div class="sub" style="margin:6px 0 10px">${o.name} · ${o.phone} · ${o.addr}</div>
+      <ul style="margin:0;padding-inline-start:18px;color:var(--muted)">
+        ${o.items.map(i=>`<li>${i.name} — ${i.size} / ${i.color} × ${i.qty}</li>`).join('')}
+      </ul>
+    </div>`).join('')}
+  </div>`;
+}
+function aboutView(){
+  return `<div style="padding-top:26px;max-width:760px">
+    <h1 class="sec">عن Soft Wear</h1>
+    <p class="sub">متجر صغير لملابس رياضية وبيجامات، بنختار الموديلات ونوصلها للعميلة بأسرع وقت.</p>
+    <div class="panel">
+      <h2 class="sec" style="font-size:20px">إزاي الطلب بيتم؟</h2>
+      <ol style="color:var(--muted);padding-inline-start:20px">
+        <li>تختاري المنتج والمقاس واللون من صفحة المنتج.</li>
+        <li>تضيفي للسلة وتكملي بياناتك (اسم، رقم، عنوان).</li>
+        <li>الطلب يتسجل برقم، وملخصه يتبعت على واتساب للتأكيد.</li>
+        <li>نأكد المقاس والميعاد، وبعدها الشحن.</li>
+      </ol>
+      <h2 class="sec" style="font-size:20px;margin-top:22px">الاستبدال</h2>
+      <p style="color:var(--muted);margin:0">لو المقاس مش مناسب، بنستبدله خلال 3 أيام بشرط إن القطعة متستخدمتش.</p>
+    </div>
+    <div class="note">التطبيق ده نموذج عملي لتنظيم الكتالوج والطلبات، والمنتجات والأسعار المعروضة تجريبية.</div>
+  </div>`;
+}
+
+/* ===== الراوتر ===== */
+function render(){
+  const h = location.hash || '#/';
+  const app = document.getElementById('app');
+  let nav = 'home';
+  if(h.startsWith('#/shop')){ nav='shop'; app.innerHTML = shopView(); }
+  else if(h.startsWith('#/product/')){ nav='shop'; app.innerHTML = productView(h.split('/')[2]); }
+  else if(h.startsWith('#/cart')){ nav='shop'; app.innerHTML = cartView(); }
+  else if(h.startsWith('#/done')){ nav='shop'; app.innerHTML = doneView(); }
+  else if(h.startsWith('#/orders')){ nav='orders'; app.innerHTML = ordersView(); }
+  else if(h.startsWith('#/about')){ nav='about'; app.innerHTML = aboutView(); }
+  else { nav='home'; app.innerHTML = homeView(); }
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active', a.dataset.nav===nav));
+  paintCart();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
