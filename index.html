@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soft Wear | كتالوج وطلبات</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#faf7f4; --ink:#1d1b19; --muted:#6f675f; --line:#e7ded5;
@@ -33,7 +33,7 @@ main{max-width:1100px;margin:0 auto;padding:0 20px 70px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .heroart{background:linear-gradient(140deg,#f7dfe4,#efd6c9 60%,#f6efe7);border-radius:26px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .tile{background:#fff;border-radius:16px;padding:16px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.05)}
-.tile .em{font-size:34px;display:block;margin-bottom:6px}
+.tile .em{font-family:"Noto Color Emoji",sans-serif;font-size:34px;display:block;margin-bottom:6px}
 .tile small{color:var(--muted);font-weight:600}
 .stats{display:flex;gap:26px;padding:8px 0 30px;border-bottom:1px solid var(--line);margin-bottom:34px;flex-wrap:wrap}
 .stats div b{display:block;font-size:22px;color:var(--brand)}
@@ -45,7 +45,7 @@ h2.sec{font-size:26px;margin:0 0 6px}
 .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card .ph{height:170px;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(160deg,#f6e7ea,#f2ece4)}
+.card .ph{height:170px;font-family:"Noto Color Emoji",sans-serif;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(160deg,#f6e7ea,#f2ece4)}
 .card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{margin:0;font-size:17px}
 .card .meta{color:var(--muted);font-size:13px;font-weight:600}
@@ -54,7 +54,7 @@ h2.sec{font-size:26px;margin:0 0 6px}
 .card button{margin-top:10px}
 .empty{background:#fff;border:1px dashed var(--line);border-radius:18px;padding:34px;text-align:center;color:var(--muted)}
 .detail{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding-top:26px}
-.detail .ph{height:340px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:110px;background:linear-gradient(160deg,#f6e7ea,#f2ece4)}
+.detail .ph{height:340px;font-family:"Noto Color Emoji",sans-serif;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:110px;background:linear-gradient(160deg,#f6e7ea,#f2ece4)}
 .detail h1{font-size:30px;margin:6px 0 10px}
 .detail .price{font-size:26px;color:var(--brand);font-weight:800;margin:0 0 14px}
 .opts{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px}
@@ -117,7 +117,7 @@ const PRODUCTS = [
   {id:'p1', name:'بدلة رياضية نسائية', cat:'بدل رياضية', price:450, em:'👚', sizes:['S','M','L'], colors:['أسود','بيج'], desc:'بدلة رياضية قطنية مريحة للتمرين والخروج، قطعتين (توب + بنطلون).'},
   {id:'p2', name:'ليجنز رياضي مرن', cat:'ليجنز', price:180, em:'🩳', sizes:['S','M','L','XL'], colors:['أسود','كحلي'], desc:'ليجنز بخصر عالي وقماش مرن لا يشف، مناسب للجيم والجري.'},
   {id:'p3', name:'تيشيرت رياضي أوفر سايز', cat:'تيشيرتات', price:150, em:'👕', sizes:['M','L','XL'], colors:['أبيض','أسود','وردي'], desc:'تيشيرت أوفر سايز قطن ثقيل، مناسب للاستخدام اليومي.'},
-  {id:'p4', name:'بيجامة صيفي قطن', cat:'بيجامات', price:220, em:'🩱', sizes:['S','M','L'], colors:['منقّط','وردي'], desc:'بيجامة صيفي قطن خفيف، قطعتين، مقاسات محدودة.'},
+  {id:'p4', name:'بيجامة صيفي قطن', cat:'بيجامات', price:220, em:'👘', sizes:['S','M','L'], colors:['منقّط','وردي'], desc:'بيجامة صيفي قطن خفيف، قطعتين، مقاسات محدودة.'},
   {id:'p5', name:'جاكيت رياضي خفيف', cat:'بدل رياضية', price:390, em:'🧥', sizes:['M','L'], colors:['أسود','رمادي'], desc:'جاكيت رياضي بسحاب، خفيف على الجسم، ينفع فوق أي لبس.'},
   {id:'p6', name:'شورت رياضي', cat:'ليجنز', price:130, em:'🩳', sizes:['S','M','L'], colors:['أسود','أزرق'], desc:'شورت رياضي بحزام مطاطي وجيب داخلي صغير.'}
 ];
@@ -164,7 +164,7 @@ function homeView(){
       <div class="tile"><span class="em">👚</span><small>بدل رياضية</small></div>
       <div class="tile"><span class="em">🩳</span><small>ليجنز وشورت</small></div>
       <div class="tile"><span class="em">👕</span><small>تيشيرتات</small></div>
-      <div class="tile"><span class="em">🩱</span><small>بيجامات صيفي</small></div>
+      <div class="tile"><span class="em">👘</span><small>بيجامات صيفي</small></div>
     </div>
   </section>
 
